@@ -63,6 +63,32 @@ public class Lampadina {
     public void disegna(){
         Ellipse e = new Ellipse(x, y, 50, 50);
 
+            if (stato.equals("accesa")) {
+                switch (colore.toLowerCase()) {
+                    case "bianco":
+                        e.setColor(Color.WHITE);
+                        break;
+                    case "rosso":
+                        e.setColor(Color.RED);
+                        break;
+                    case "verde":
+                        e.setColor(Color.GREEN);
+                        break;
+                    case "blu":
+                        e.setColor(Color.BLUE);
+                        break;
+                    case "giallo":
+                        e.setColor(Color.YELLOW);
+                        break;
+                    default:
+                        e.setColor(Color.WHITE);
+                }
+            } else {
+                e.setColor(Color.GRAY);
+            }
+
+            e.fill();
+        }
     }
 
     @Override
