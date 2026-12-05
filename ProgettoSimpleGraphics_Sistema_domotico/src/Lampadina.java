@@ -27,13 +27,16 @@ public class Lampadina {
     }
 
     public void accendi(){
-        this.stato = "accesa";
+        this.stato = "acceso";
     }
     public void spegni(){
         this.stato = "spento";
     }
     public String getNome() {
         return nome;
+    }
+    public int getPotenza() {
+        return potenza;
     }
     public void setNome(String nome) {
         this.nome = nome;
@@ -63,7 +66,7 @@ public class Lampadina {
     public void disegna(){
         Ellipse e = new Ellipse(x, y, 50, 50);
 
-            if (stato.equals("accesa")) {
+            if (stato.equals("acceso")) {
                 switch (colore.toLowerCase()) {
                     case "bianco":
                         e.setColor(Color.WHITE);
@@ -89,10 +92,9 @@ public class Lampadina {
 
             e.fill();
         }
-    }
 
     @Override
     public String toString() {
-        return "Nome: " + this.nome + ", Potenza: " + this.potenza + " Watt, Accesa: " + stato + ", Intensità: " + this.illuminazione + ", Colore: " + this.colore;
+        return "Nome: " + this.nome + ", Potenza: " + this.potenza + " Watt, Stato: " + stato + ", Intensità: " + this.illuminazione + ", Colore: " + this.colore;
     }
 }

@@ -15,6 +15,7 @@ public class SistemaDomotico {
         } else {
             this.maxLampadine = maxLampadine;
         }
+        this.sistema = new ArrayList<>(this.maxLampadine);
     }
 
     public boolean add(Lampadina l) {
@@ -111,6 +112,12 @@ public class SistemaDomotico {
                 sistema.get(pos).setIlluminazione(intensita);
             }
         }
+
+    public void disegnaTutte() {
+        for (int i = 0; i < sistema.size(); i++) {
+            sistema.get(i).disegna();
+        }
+    }
 
     @Override
     public String toString() {

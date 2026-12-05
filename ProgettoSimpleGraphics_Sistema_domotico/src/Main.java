@@ -15,10 +15,10 @@ public class Main {
 
         do {
 
-            System.out.println("\n 1. crea una nuova lampadina \n 2. accendi una lampadina \n 3. accendi tutte \n 4. spegni tutte \n 5. rimuovi una lampadina \n 6. cambia il colore a una lampadina \n 7. cambia intensità di una lampadina \n 8. cerca una lampadina \n 9. quante lampadine ci sono \n 10. potenza totale \n 11. elenco delle lampadine");
+            System.out.println("\n 1. crea una nuova lampadina \n 2. accendi una lampadina \n 3. accendi tutte \n 4. spegni tutte \n 5. rimuovi una lampadina \n 6. cambia il colore a una lampadina \n 7. cambia intensità di una lampadina \n 8. cerca una lampadina \n 9. quante lampadine ci sono \n 10. potenza totale \n 11. elenco delle lampadine \n ");
             n = in.nextInt();
             in.nextLine();
-            switch (n){
+            switch (n) {
                 case 1:
                     System.out.println("inserire la potenza della lampadina");
                     potenza = in.nextInt();
@@ -39,25 +39,35 @@ public class Main {
                     lampadina.setNome(nome);
 
                     sistemaDomotico.add(lampadina);
+
+                    lampadina.disegna();
+
                     System.out.println(lampadina.toString());
                     break;
                 case 2:
                     System.out.println("inserire il nome della lampadina da accendere");
                     nome = in.nextLine();
                     sistemaDomotico.accendiUnaLampadina(nome);
+                    sistemaDomotico.disegnaTutte();
                     break;
                 case 3:
                     sistemaDomotico.accendiLampadine();
+                    sistemaDomotico.disegnaTutte();
                     break;
 
                 case 4:
                     sistemaDomotico.spegniLampadine();
+                    sistemaDomotico.disegnaTutte();
                     break;
 
                 case 5:
                     System.out.println("inserire il nome della lampadina da rimuovere");
                     nome = in.nextLine();
-                    sistemaDomotico.rimuovi(nome);
+                    boolean rimossa = sistemaDomotico.rimuovi(nome);
+                    if (rimossa){
+                        p.draw();
+                        sistemaDomotico.disegnaTutte();
+                    }
                     break;
 
                 case 6:
@@ -66,6 +76,7 @@ public class Main {
                     System.out.println("inserire il colore");
                     colore = in.nextLine();
                     sistemaDomotico.cambiaColore(sistemaDomotico.posizioneLampadina(nome), colore);
+                    sistemaDomotico.disegnaTutte();
                     break;
 
                 case 7:
@@ -75,6 +86,7 @@ public class Main {
                     illuminazione = in.nextInt();
                     in.nextLine();
                     sistemaDomotico.cambiaIntensita(nome, illuminazione);
+                    sistemaDomotico.disegnaTutte();
                     break;
 
                 case 8:
@@ -82,7 +94,11 @@ public class Main {
                     nome = in.nextLine();
                     Lampadina l = new Lampadina(50);
                     l = sistemaDomotico.cerca(nome);
-                    System.out.println(l.toString());
+                    if (l != null) {
+                        System.out.println(l.toString());
+                    } else {
+                        System.out.println("lampadina non trovata");
+                    }
                     break;
 
                 case 9:
@@ -94,7 +110,7 @@ public class Main {
                     break;
 
                 case 11:
-                    System.out.println(sistemaDomotico.getElencoLampadine());
+                    System.out.println(sistemaDomotico.getElencoLampadine() + "\n");
                     break;
             }
         } while (n != 0);
