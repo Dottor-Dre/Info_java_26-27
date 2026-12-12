@@ -1,6 +1,7 @@
 //HIDE
 //OUT canvas.png
 package graphics;
+import java.awt.Color;
 import java.awt.image.BufferedImage;
 import java.awt.Dimension;
 import java.awt.Graphics;
@@ -32,7 +33,7 @@ public class Canvas
     {
         public void paintComponent(Graphics g)
         {
-            g.setColor(java.awt.Color.WHITE);
+            g.setColor(Color.white);
             g.fillRect(0, 0, getWidth(), getHeight());
             g.setColor(java.awt.Color.BLACK);
             if (background != null)

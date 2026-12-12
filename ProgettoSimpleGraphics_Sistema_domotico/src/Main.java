@@ -6,7 +6,7 @@ public class Main {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);
         int n = 1;
-        Picture p = new Picture("esempio_planimetria_casa.png");
+        Picture p = new Picture("pianta.jpeg");
         p.draw();
         SistemaDomotico sistemaDomotico = new SistemaDomotico();
 
@@ -40,9 +40,8 @@ public class Main {
 
                     sistemaDomotico.add(lampadina);
 
+                    sistemaDomotico.add(lampadina);
                     lampadina.disegna();
-
-                    System.out.println(lampadina.toString());
                     break;
 
                 case 2:

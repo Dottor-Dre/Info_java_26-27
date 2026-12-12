@@ -93,6 +93,47 @@ public class Lampadina {
             e.fill();
         }
 
+    public void posizionaDaNome(int numeroNellaStanza) {
+        if (this.nome == null) {
+            return;
+        }
+
+        double baseX = this.x;
+        double baseY = this.y;
+        boolean stanzaTrovata = true;
+
+        String stanza = this.nome.trim().toLowerCase();
+        switch (stanza) {
+            case "cucina":
+                baseX = 306;
+                baseY = 335;
+                break;
+            case "camera":
+            case "camera da letto":
+                baseX = 680;
+                baseY = 310;
+                break;
+            case "bagno":
+                baseX = 700;
+                baseY = 700;
+                break;
+            case "ingresso":
+                baseX = 125;
+                baseY = 740;
+                break;
+            default:
+                stanzaTrovata = false;
+                break;
+        }
+
+        if (stanzaTrovata) {
+            double offsetX = (Math.random() * 70) - 35;
+            double offsetY = (Math.random() * 70) - 35;
+            this.x = baseX + offsetX + (numeroNellaStanza * 8);
+            this.y = baseY + offsetY;
+        }
+    }
+
     @Override
     public String toString() {
         return "Nome: " + this.nome + ", Potenza: " + this.potenza + " Watt, Stato: " + stato + ", Intensità: " + this.illuminazione + ", Colore: " + this.colore;
