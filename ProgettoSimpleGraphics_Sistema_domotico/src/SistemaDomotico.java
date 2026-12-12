@@ -77,6 +77,15 @@ public class SistemaDomotico {
             }
         }
     }
+
+    public void spegniUnaLampadina(String nome){
+        for (int i = 0; i < sistema.size(); i++) {
+            if(sistema.get(i).getNome() != null && sistema.get(i).getNome().equals(nome)){
+                sistema.get(i).spegni();
+            }
+        }
+    }
+
     public void spegniLampadine(){
         for (int i = 0; i < sistema.size(); i++) {
             sistema.get(i).spegni();
