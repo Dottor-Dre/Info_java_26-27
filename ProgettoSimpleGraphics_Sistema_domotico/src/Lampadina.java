@@ -7,8 +7,8 @@ public class Lampadina {
     private String colore;
     private String nome;
     private String stato;
-    private double x = Math.random()*878;
-    private double y = Math.random()*934;
+    private double x;
+    private double y;
 
     public Lampadina(int potenza ){
         this.potenza = potenza;
@@ -93,45 +93,36 @@ public class Lampadina {
             e.fill();
         }
 
-    public void posizionaDaNome(int numeroNellaStanza) {
+    public void posizionaDaNome() {
         if (this.nome == null) {
             return;
         }
 
-        double baseX = this.x;
-        double baseY = this.y;
-        boolean stanzaTrovata = true;
-
         String stanza = this.nome.trim().toLowerCase();
-        switch (stanza) {
-            case "cucina":
-                baseX = 306;
-                baseY = 335;
-                break;
-            case "camera":
-            case "camera da letto":
-                baseX = 680;
-                baseY = 310;
-                break;
-            case "bagno":
-                baseX = 700;
-                baseY = 700;
-                break;
-            case "ingresso":
-                baseX = 125;
-                baseY = 740;
-                break;
-            default:
-                stanzaTrovata = false;
-                break;
+        double xMin, xMax, yMin, yMax;
+
+        if (stanza.startsWith("cucina") || stanza.startsWith("zona giorno")) {
+            xMin = 145; xMax = 385;
+            yMin = 50;  yMax = 450;
+        } else if (stanza.startsWith("camera")) {
+            xMin = 450; xMax = 680;
+            yMin = 50;  yMax = 310;
+        } else if (stanza.startsWith("bagno")) {
+            xMin = 510; xMax = 685;
+            yMin = 350; yMax = 485;
+        } else if (stanza.startsWith("ingresso") || stanza.startsWith("corridoio")) {
+            xMin = 135; xMax = 420;
+            yMin = 360; yMax = 485;
+        } else {
+            return; // lascia le coordinate casuali iniziali se il nome non è riconosciuto
         }
 
-        if (stanzaTrovata) {
-            double offsetX = (Math.random() * 70) - 35;
-            double offsetY = (Math.random() * 70) - 35;
-            this.x = baseX + offsetX + (numeroNellaStanza * 8);
-            this.y = baseY + offsetY;
-        }
+        // Riduce i massimi di 50 così il cerchio 50x50 resta dentro il riquadro
+        double maxX = Math.max(xMin, xMax - 50);
+        double maxY = Math.max(yMin, yMax - 50);
+
+        this.x = xMin + Math.random() * (maxX - xMin);
+        this.y = yMin + Math.random() * (maxY - yMin);
     }
 
     @Override

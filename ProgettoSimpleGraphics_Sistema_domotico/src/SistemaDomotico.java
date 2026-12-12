@@ -128,6 +128,21 @@ public class SistemaDomotico {
         }
     }
 
+    public int contaPerNome(String nome) {
+        if (nome == null) {
+            return 0;
+        }
+        int count = 0;
+        String target = nome.trim().toLowerCase();
+        for (int i = 0; i < sistema.size(); i++) {
+            String attuale = sistema.get(i).getNome();
+            if (attuale != null && attuale.trim().toLowerCase().equals(target)) {
+                count++;
+            }
+        }
+        return count;
+    }
+
     @Override
     public String toString() {
         return "Sistema domotico con " + sistema.size() + " lampdine su un massimo di " + maxLampadine;
