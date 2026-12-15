@@ -2,6 +2,8 @@ import graphics.*;
 
 import java.util.Scanner;
 
+//realizzato da: sorteni, drera, travagliati ed Eltamlawy
+
 public class Main {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);
