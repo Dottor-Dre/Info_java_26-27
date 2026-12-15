@@ -44,7 +44,7 @@ public class SistemaDomotico {
         for (int i = 0; i < sistema.size(); i++) {
             if(sistema.get(i).getNome() != null &&
                     sistema.get(i).getNome().equals(nome)) {
-
+                sistema.get(i).cancellaDisegno();
                 sistema.remove(i);
                 return true;
             }
@@ -58,6 +58,7 @@ public class SistemaDomotico {
         ArrayList<String> s = new ArrayList<>(sistema.size());
         for (int i = 0; i < sistema.size(); i++) {
             s.add(sistema.get(i).toString());
+            s.add("\n");
         }
         return s;
     }

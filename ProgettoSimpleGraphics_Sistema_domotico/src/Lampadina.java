@@ -63,34 +63,37 @@ public class Lampadina {
         return illuminazione;
     }
 
+    private Ellipse cerchio;
+
     public void disegna(){
-        Ellipse e = new Ellipse(x, y, 50, 50);
+        if (cerchio == null) {
+            cerchio = new Ellipse(x, y, 50, 50);
+        }
 
             if (stato.equals("acceso")) {
                 switch (colore.toLowerCase()) {
                     case "bianco":
-                        e.setColor(Color.WHITE);
+                        cerchio.setColor(Color.WHITE);
                         break;
                     case "rosso":
-                        e.setColor(Color.RED);
+                        cerchio.setColor(Color.RED);
                         break;
                     case "verde":
-                        e.setColor(Color.GREEN);
+                        cerchio.setColor(Color.GREEN);
                         break;
                     case "blu":
-                        e.setColor(Color.BLUE);
+                        cerchio.setColor(Color.BLUE);
                         break;
                     case "giallo":
-                        e.setColor(Color.YELLOW);
+                        cerchio.setColor(Color.YELLOW);
                         break;
                     default:
-                        e.setColor(Color.WHITE);
+                        cerchio.setColor(Color.WHITE);
                 }
             } else {
-                e.setColor(Color.GRAY);
+                cerchio.setColor(Color.GRAY);
             }
-
-            e.fill();
+            cerchio.fill();
         }
 
     public void posizionaDaNome() {
@@ -114,15 +117,21 @@ public class Lampadina {
             xMin = 135; xMax = 420;
             yMin = 360; yMax = 485;
         } else {
-            return; // lascia le coordinate casuali iniziali se il nome non è riconosciuto
+            return;
         }
 
-        // Riduce i massimi di 50 così il cerchio 50x50 resta dentro il riquadro
         double maxX = Math.max(xMin, xMax - 50);
         double maxY = Math.max(yMin, yMax - 50);
 
         this.x = xMin + Math.random() * (maxX - xMin);
         this.y = yMin + Math.random() * (maxY - yMin);
+    }
+
+    public void cancellaDisegno() {
+        if (this.cerchio != null) {
+            this.cerchio.translate(10000,10000);
+            this.cerchio = null;
+        }
     }
 
     @Override
