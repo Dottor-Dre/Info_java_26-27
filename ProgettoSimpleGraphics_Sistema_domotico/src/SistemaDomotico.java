@@ -41,17 +41,15 @@ public class SistemaDomotico {
     }
 
     public boolean rimuovi(String nome){
-        int pos = -1;
         for (int i = 0; i < sistema.size(); i++) {
-            if(sistema.get(i).getNome() != null && sistema.get(i).getNome().equals(nome)){
-                pos = i;
+            if(sistema.get(i).getNome() != null &&
+                    sistema.get(i).getNome().equals(nome)) {
+
+                sistema.remove(i);
+                return true;
             }
         }
-        if(pos == -1){
-            return false;
-        }
-        sistema.remove(pos);
-        return true;
+        return false;
     }
 
     public int getQuanteLampadine(){return sistema.size();}
