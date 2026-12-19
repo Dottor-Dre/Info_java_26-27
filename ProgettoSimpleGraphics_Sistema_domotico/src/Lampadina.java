@@ -120,8 +120,8 @@ public class Lampadina {
             return;
         }
 
-        double maxX = Math.max(xMin, xMax - 50);
-        double maxY = Math.max(yMin, yMax - 50);
+        double maxX = xMax - 50;
+        double maxY = yMax - 50;
 
         this.x = xMin + Math.random() * (maxX - xMin);
         this.y = yMin + Math.random() * (maxY - yMin);
