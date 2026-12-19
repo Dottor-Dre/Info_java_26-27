@@ -129,7 +129,7 @@ public class Lampadina {
 
     public void cancellaDisegno() {
         if (this.cerchio != null) {
-            this.cerchio.translate(10000,10000);
+            this.cerchio.translate(1080,1000);
             this.cerchio = null;
         }
     }
